@@ -1,0 +1,47 @@
+type Query {
+    getAllUsers: [User!]!
+    getUserById(id: ID!): User
+    getAllProducts: [Product!]!
+    getProductById(id: ID!): Product
+    getProductsByCategory(categoryId: ID!): [Product!]!
+    getAllCategories: [Category!]!
+    getCategoryById(id: ID!): Category
+}
+
+type Mutation {
+    createUser(name: String!, email: String!, phone: String): User
+    updateUser(id: ID!, name: String, email: String, phone: String): User
+    deleteUser(id: ID!): Boolean
+    
+    createProduct(name: String!, description: String, price: Float!, quantity: Int, categoryId: ID!): Product
+    updateProduct(id: ID!, name: String, description: String, price: Float, quantity: Int): Product
+    deleteProduct(id: ID!): Boolean
+    
+    createCategory(name: String!, description: String): Category
+    updateCategory(id: ID!, name: String, description: String): Category
+    deleteCategory(id: ID!): Boolean
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String
+    createdAt: String!
+}
+
+type Product {
+    id: ID!
+    name: String!
+    description: String
+    price: Float!
+    quantity: Int
+    category: Category
+}
+
+type Category {
+    id: ID!
+    name: String!
+    description: String
+    products: [Product!]
+}
